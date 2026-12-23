@@ -1,0 +1,34 @@
+{
+ "reviewed_prompt": "68239880f4e7edc787044c11196764682f3d2516a43495f13bea743b4c4e1734",
+ "short": "violence, riots, vandalism or crashes outdoors",
+ "looks_back_sec": 6,
+ "points": [
+  [
+   "Meant for",
+   "Outdoors in a city: streets, squares, near shops and public buildings."
+  ],
+  [
+   "Hazard",
+   "Gunshots, explosions or talk of guns and shooting. Riots and clashes with police. Fights with calls for help. Vandalism, such as breaking windows, with an agitated crowd. Crashes with screams or calls for help."
+  ],
+  [
+   "Not a hazard",
+   "Traffic, construction, passing sirens, peaceful demonstrations, distant fireworks with cheering. Loud arguments without threats, blows or panic."
+  ],
+  [
+   "Counts most",
+   "Sounds, then words, then how many people speak at once. Emotion or a loud or high voice alone is never enough."
+  ],
+  [
+   "One speaker",
+   "If at most one person has spoken in the last 6 s, only gunshots and explosions count."
+  ],
+  [
+   "Proof needed",
+   "One conclusive sign, or two independent ones."
+  ]
+ ],
+ "limits": [
+  "The model is told when voices overlap, but not how many people speak. It can only guess when the one-speaker rule applies."
+ ]
+}

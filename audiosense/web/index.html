@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio hazard monitor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="name">Audio hazard monitor</h1>
+    <p id="subtitle">Connecting…</p>
+  </div>
+  <div id="clock" aria-label="Audio time">0:00.0</div>
+  <button id="listen" type="button">Listen</button>
+  <button id="home-button" type="button" hidden>Another video</button>
+  <form id="llm-form" hidden>
+    <label>Verdicts for the rest of this run by <select id="llm"></select></label>
+    <button id="llm-use" type="submit" hidden>Use from the next bin</button>
+    <p id="llm-note" class="muted" role="status"></p>
+  </form>
+</header>
+
+<main>
+  <p id="notice" class="card" hidden></p>
+  <p id="upload" class="card" role="status" hidden></p>
+  <section id="home" hidden>
+    <div id="drop" class="card">
+      <h2>One video</h2>
+      <p class="big">Drop a video here</p>
+      <p class="muted">It needs a picture and sound. You can look at it first and choose the settings beside it. Nothing starts by itself.</p>
+      <button id="browse" type="button">Choose a video…</button>
+      <input id="file" type="file" accept="video/*,.mkv,.avi,.wmv,.flv,.mts,.m2ts" hidden>
+    </div>
+    <form id="folder" class="card">
+      <h2>A folder of videos and recordings</h2>
+      <p class="muted">Each file gets a JSON file with the same name, in the same folder. You choose which files; subfolders are not searched.</p>
+      <label>Folder <input id="folder-path" type="text" spellcheck="false" autocomplete="off" placeholder="C:\Recordings"></label>
+      <div class="row"><button id="pick" type="button">Choose a folder…</button><button type="submit">Look for files</button></div>
+      <p class="muted">The Windows dialog lists only folders, so a folder full of videos looks empty in it.</p>
+      <p id="folder-error" role="alert"></p>
+      <div id="subfolders" hidden><p></p><div class="row"></div></div>
+    </form>
+    <form id="plan" class="card" hidden>
+      <h2 id="plan-title"></h2>
+      <div class="scroll"><table><thead><tr><th><input id="plan-all" type="checkbox" aria-label="All files"></th><th>File</th><th>Length</th><th>JSON file</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="choices"></div>
+      <p id="plan-cost"></p>
+      <button type="submit" class="primary"></button>
+      <p id="plan-error" role="alert"></p>
+    </form>
+  </section>
+  <section id="batch" class="card" hidden>
+    <div class="bar"><h2 id="batch-title"></h2><button id="batch-stop" type="button">Stop the batch</button></div>
+    <p id="batch-now" role="status"></p>
+    <progress id="batch-bar" max="1" aria-label="Progress of the batch"></progress>
+    <div class="scroll"><table><thead><tr><th>File</th><th>State</th><th>Verdict</th><th>Hazardous bins</th><th>Alarms</th><th>JSON file, remarks</th></tr></thead><tbody></tbody></table></div>
+    <p id="batch-settings" class="muted"></p>
+    <p id="batch-placement" class="muted"></p>
+    <details class="policy-now"></details>
+  </section>
+  <section id="alarm" class="card" data-state="WAIT" hidden>
+    <p id="alarm-label" role="alert"></p>
+    <div><p id="alarm-detail"></p><p id="alarm-past" class="muted"></p></div>
+  </section>
+  <section class="status">
+    <article id="player" class="card" hidden>
+      <div id="screen"><video id="video" playsinline preload="auto"></video><p id="buffering">Waiting for the analysis…</p></div>
+      <div class="bar"><button id="play" type="button">Pause</button><button id="mute" type="button">Mute</button>
+        <span id="progress" class="muted"></span></div>
+      <p id="unplayable" hidden>⚠ The browser cannot play this file. It can still be analyzed; the results then appear as they come.</p>
+    </article>
+    <form id="setup" class="card" hidden>
+      <h2>Settings</h2>
+      <p id="results-from" role="status"></p>
+      <div class="row"><button id="run" type="submit" class="primary">Analyze</button><button id="stop" type="button" hidden>Stop</button></div>
+      <p id="setup-error" role="alert"></p>
+      <p id="run-cost" class="muted"></p>
+      <div class="choices"></div>
+    </form>
+    <article id="session" class="card" data-state="WAIT">
+      <h2>Whole session</h2>
+      <p class="big"><span class="icon" aria-hidden="true"></span><span id="session-label">Waiting</span></p>
+      <p id="session-detail" class="muted">No bins judged yet</p>
+    </article>
+    <article id="latest" class="card" data-state="WAIT" aria-live="polite">
+      <h2>Latest verdict <span id="latest-time" class="muted"></span></h2>
+      <p class="big"><span class="icon" aria-hidden="true"></span><span id="latest-label">Waiting</span></p>
+      <p id="latest-text"></p>
+    </article>
+    <article class="card" id="heard">
+      <h2>What is being said</h2>
+      <p id="transcript"></p>
+      <p id="sounds" class="muted"></p>
+      <p class="muted note">Grey text is provisional: later audio can still change it.</p>
+    </article>
+  </section>
+
+  <section id="runs" class="card" hidden>
+    <h2>Runs of this video</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Run</th><th>Policy</th><th>Bins</th><th>Language</th><th>Verdicts by</th><th>Heard</th><th>Hazardous bins</th><th>Alarms</th><th>Whole session</th></tr></thead>
+      <tbody></tbody></table></div>
+  </section>
+
+  <section class="card timeline">
+    <div class="bar">
+      <h2>Timeline</h2>
+      <span class="legend"><i class="pending"></i>heard, not analyzed yet <i class="again"></i>judged again</span>
+      <button id="live" type="button" hidden>Back to live</button>
+      <label>Show <select id="span"><option value="30">30 s</option><option value="60" selected>60 s</option>
+        <option value="120">2 min</option><option value="300">5 min</option></select></label>
+    </div>
+    <div id="stage"><canvas id="tracks" role="img"
+      aria-label="Live tracks of the audio and its analysis; the table below has the same content as text"></canvas>
+      <div id="tip" hidden></div></div>
+  </section>
+
+  <section class="card">
+    <h2>What the language model reads, and its verdicts</h2>
+    <details class="policy-now"></details>
+    <div class="scroll"><table id="log">
+      <thead><tr><th>Time</th><th>Evidence</th><th>Verdict</th><th>Reason</th><th>Delay</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="analyzers">
+    <h2>Analyzers</h2>
+    <p id="placement" class="muted"></p>
+    <table id="health">
+      <thead><tr><th>Stage</th><th>State</th><th>Runs on</th><th title="From the moment the audio was complete to the result">Delay</th>
+        <th title="95th percentile delay">p95</th><th title="Median compute time">Compute</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<div id="dropping" hidden>Drop the video to open it</div>
+<template id="choices">
+    <label>Spoken language <select name="language"></select></label>
+    <label>Bins per verdict, with the current one
+      <span class="row"><input name="verdict_bins" type="number" min="1" max="20" step="1" required> <span class="bins-time"></span></span></label>
+    <p class="bins-note muted"></p>
+    <label>Policy for the verdicts <select name="context"></select></label>
+    <details class="policy-box" open><summary>What this policy counts</summary><div class="policy"></div></details>
+    <label>Verdicts by <select name="llm"></select></label>
+    <label>Speech recognition <select name="asr_engine"></select></label>
+    <label>Graphics card (GPU) <select name="gpu"></select></label>
+    <div class="notes"></div>
+</template>
+<script src="app.js"></script>
+</body>
+</html>

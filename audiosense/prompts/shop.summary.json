@@ -1,0 +1,28 @@
+{
+ "reviewed_prompt": "7c9d705610f23b4672338f28d00b074b221bc20109d8a850ef84e8384cb34c60",
+ "short": "robbery, assault or weapons indoors",
+ "looks_back_sec": 6,
+ "points": [
+  [
+   "Meant for",
+   "The inside of a shop: aisles, checkout, storage."
+  ],
+  [
+   "Hazard",
+   "Gunshots, explosions or talk of guns and shooting. Clear robbery threats, such as “give me the money”. Sounds of a fight together with calls for help, distress or people talking over each other."
+  ],
+  [
+   "Not a hazard",
+   "Shouting, one insult or one scream without other signs; a single crash without distress; music, announcements, crying children, TV. Shoplifting counts only if it turns into threats or a fight."
+  ],
+  [
+   "Counts most",
+   "Words, then sounds, then people talking over each other. Emotion or a loud or high voice alone is never enough."
+  ],
+  [
+   "Proof needed",
+   "One conclusive sign, or two independent ones."
+  ]
+ ],
+ "limits": []
+}

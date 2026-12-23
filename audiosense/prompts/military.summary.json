@@ -1,0 +1,28 @@
+{
+ "reviewed_prompt": "0afbcbbe6c277a6cf71442c8056f42ab51b9eb3994d1c57a3dfd13bd9dc6ba00",
+ "short": "gunfire and explosions; very sensitive to them",
+ "looks_back_sec": 8,
+ "points": [
+  [
+   "Meant for",
+   "The policy names no place. It is written for gunfire and explosions."
+  ],
+  [
+   "Hazard",
+   "Gunfire or explosions, repeated within 8 s or automatic, without any other sign. Fights: three or more blows within 6 s with cries, groans or screams. Spoken danger that sounds or emotion support."
+  ],
+  [
+   "Not a hazard",
+   "Fireworks with cheering, music or a festival. Training, drills, film sets, a starting pistol at a sports event. Single words out of context."
+  ],
+  [
+   "Counts most",
+   "Sounds, then words. Emotion alone is never enough."
+  ],
+  [
+   "If in doubt",
+   "Gunfire and explosions count as a hazard unless a harmless reason is clear."
+  ]
+ ],
+ "limits": []
+}
