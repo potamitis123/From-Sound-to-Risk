@@ -1,0 +1,24 @@
+# Environment "audioapp": dashboard, sound events, speech, pitch, speaking rate. Python 3.11.
+# These are the versions the app was developed with. The second environment is in requirements-myenv.txt.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.6.0
+torchaudio==2.6.0
+numpy==2.2.6
+faster-whisper==1.0.3
+ctranslate2==4.6.0
+setuptools<81            # ctranslate2 still uses pkg_resources
+torchcrepe==0.0.24
+praat-parselmouth==0.4.6
+einops==0.8.1            # for SAT
+loguru==0.7.3            # for SAT
+fastapi==0.123.7
+uvicorn==0.38.0
+websockets==15.0.1
+pyzmq==27.1.0
+openai==2.20.0
+sounddevice==0.4.7
+soundfile==0.13.1
+soxr==1.0.0
+# Tests
+pytest==9.0.2
+httpx==0.28.1

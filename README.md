@@ -1,6 +1,8 @@
 # From-Sound-to-Risk
 
-From Sound to Risk: Streaming Audio Flags for Real-World Hazard Inference based on AI. JSAN (MDPI) 2026, 15, 6.
+**Paper:** [From Sound to Risk: Streaming Audio Flags for Real-World Hazard Inference Based on AI](https://www.mdpi.com/2224-2708/15/1/6),
+by Ilyas Potamitis. JSAN (MDPI) 2026, 15(1), 6. https://www.mdpi.com/2224-2708/15/1/6
+
 The system relies only on audio and is blind to visual data.
 
 It decodes an audio stream online at several levels (sound events, speech, emotion, pitch, speakers) and asks a
@@ -98,15 +100,27 @@ Only the spectrogram, the waveform and provisional results are left out. `status
 
 Two conda environments, because their libraries conflict. Each analyzer is started in the right one.
 
-| Environment | Runs | Main libraries |
+| Environment | Runs | Libraries |
 |---|---|---|
-| `audioapp` | dashboard, sound events, speech, pitch, speaking rate | torch 2.6, faster-whisper 1.0.3, torchcrepe, praat-parselmouth, fastapi, uvicorn, websockets, pyzmq, openai, sounddevice, soundfile, soxr |
-| `myenv` | emotion (CLAP), speakers (pyannote) | torch 2.6, transformers 4.52, pyannote.audio 3.3, pyzmq |
+| `audioapp` | dashboard, sound events, speech, pitch, speaking rate | [requirements.txt](requirements.txt) |
+| `myenv` | emotion (CLAP), speakers (pyannote) | [requirements-myenv.txt](requirements-myenv.txt) |
+
+```
+conda create -n audioapp python=3.11
+conda run -n audioapp pip install -r requirements.txt
+conda create -n myenv python=3.10
+conda run -n myenv pip install -r requirements-myenv.txt
+```
+
+The files hold the versions the app was developed with, on Windows with an NVIDIA GPU. If your environments have other names,
+set `AUDIOSENSE_ENV_AUDIOAPP` and `AUDIOSENSE_ENV_MYENV` to their folders.
 
 Also a checkout of [SAT](https://github.com/RicherMans/SAT) next to this folder (or `--sat-dir`),
 about 2.4 GB of free GPU memory for Whisper, 3.6 GB for all models (2.6 GB more with the local verdict model llama3.2), and the model weights on disk:
 SAT_B_2s, `Systran/faster-whisper-large-v3`, `laion/larger_clap_music_and_speech`, `pyannote/segmentation-3.0`
-and `pyannote/wespeaker-voxceleb-resnet34-LM`. Nothing is downloaded; a missing model is an error.
+and `pyannote/wespeaker-voxceleb-resnet34-LM`. The app downloads nothing; a missing model is an error. The Hugging Face
+models are read from its cache, for example after `hf download laion/larger_clap_music_and_speech`; for the pyannote segmentation
+model you first have to accept its terms there.
 Local verdict models need [Ollama](https://ollama.com); the default one is `llama3.2`.
 
 ### GPU
