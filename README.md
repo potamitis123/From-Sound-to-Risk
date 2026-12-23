@@ -151,7 +151,7 @@ tested against a local stand-in (`tests/fake_openai.py`).
   has nothing to do with "Bins per verdict", the evidence for one verdict. UNSURE and UNKNOWN do
   not count; when they fill most of the window it shows "Cannot judge". Change it with `--alarm-yes` and
   `--alarm-window`. 2 of 5 is a starting point, not a tuned value.
-- **Session verdict.** The paper's rule, shown separately: hazardous once 10% of the bins are.
+- **Session verdict.** The paper's rule, shown separately: hazardous once 10% of the bins are (15% for sports).
 
 Policies are in `audiosense/prompts/`: the prompt `name.txt` and, for the viewer only, its main points `name.summary.json`.
 After changing a prompt, review the points; a test fails until the new hash is stored.

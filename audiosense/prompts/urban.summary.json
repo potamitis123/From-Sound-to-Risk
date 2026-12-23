@@ -1,0 +1,30 @@
+{
+ "reviewed_prompt": "a70fd077786485c6bc80e3f34b7dfdb9f140b581aeb0f383cae250a2badf03cf",
+ "short": "violence, riots or crashes in streets and metro; vandalism does not count",
+ "looks_back_sec": 8,
+ "points": [
+  [
+   "Meant for",
+   "City spaces: streets, metro lines, squares."
+  ],
+  [
+   "Hazard",
+   "Gunshots or explosions that last (2 bins within 8 s) or are followed by chaos within 6 s. Crashes with screams. Fights with signs of distress or a crowd in chaos. Riots and clashes with police."
+  ],
+  [
+   "Not a hazard",
+   "Vandalism without threats or injuries. Peaceful protests, street shows, construction, metro noise, distant fireworks. One isolated gunshot in calm surroundings."
+  ],
+  [
+   "Counts most",
+   "Sounds, then crowd noise and overlapping voices, then words. “Shoot” or “shot” alone is not enough. Emotion alone is never enough."
+  ],
+  [
+   "Proof needed",
+   "A main sign and something that confirms it."
+  ]
+ ],
+ "limits": [
+  "The policy wants a hazard to stay on until 30–60 s of calm, and to be dropped if nothing follows for 60–120 s. The app judges each bin by itself and does neither."
+ ]
+}

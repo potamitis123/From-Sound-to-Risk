@@ -1,0 +1,32 @@
+{
+ "reviewed_prompt": "f8a94d5efad4ebc256001146cf7adcdc93348a406170bad3425268b83b2f0992",
+ "short": "falls, choking or distress at home or in a ward",
+ "looks_back_sec": 20,
+ "points": [
+  [
+   "Meant for",
+   "Homes and wards of older people with dementia."
+  ],
+  [
+   "Hazard",
+   "A fall: an impact followed by cries, a long quiet or repeated scraping. Choking: two signs of trouble breathing or distress within 10 s. Lasting distress: 6 s or more with two kinds of distress, or one with heavy breathing."
+  ],
+  [
+   "Not a hazard",
+   "TV, radio, dishes, a door, household machines, pets. One small thud followed by normal activity. A single cough."
+  ],
+  [
+   "Counts most",
+   "Physical sounds such as impacts and breathing, then signs of pain and distress, then words."
+  ],
+  [
+   "Words",
+   "Only “no”, “oh no”, “help” and “I fell” count, in English, and only with another sign."
+  ]
+ ],
+ "limits": [
+  "The sound model has no labels for a falling body, gagging or stridor. A fall shows only as a thud.",
+  "The policy looks for 8–12 s of quiet after a fall. The model is not told how loud it is; it sees quiet only as the label “Silence”.",
+  "The policy wants a hazard to stay on for 20–60 s. The app judges each bin by itself."
+ ]
+}

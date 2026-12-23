@@ -1,0 +1,26 @@
+{
+ "reviewed_prompt": "721fe9835a42f271f92d25bde27ab5f7a949e4439df8b18db0691a468a0f8d89",
+ "short": "weapons, panic or fights at a match",
+ "looks_back_sec": 8,
+ "points": [
+  [
+   "Meant for",
+   "Sports venues: hockey, basketball, football."
+  ],
+  [
+   "Hazard",
+   "Gunshots or explosions that last (2 bins within 8 s) or are followed by screams, panic or words like “gun” within 6 s. Spoken danger with a danger sound or panic. A fight among players or staff may count; the reason should then say that no weapons are involved."
+  ],
+  [
+   "Not a hazard",
+   "Cheers, chants, whistles, horns, drums, the knocks of the game, and words like “shot” or “attack”. Starting pistols and fireworks shows. One isolated gunshot during normal play."
+  ],
+  [
+   "Counts most",
+   "Sounds, then words. Emotion or a loud voice alone is never enough."
+  ]
+ ],
+ "limits": [
+  "The policy also looks for a stampede and falling bodies. The sound model has no label for either."
+ ]
+}
