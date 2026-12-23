@@ -18,6 +18,8 @@ OpenAI, not the audio or video. `--llm ollama` keeps everything on this computer
 It replays a finished run; the settings are hidden. Footage: "Armed Robbery with Audio" from the
 [paper's dataset](https://zenodo.org/records/17410203), Ilyas Potamitis, CC BY 4.0, shown in the dashboard.*
 
+https://github.com/user-attachments/assets/541c998e-06b4-4661-b008-eea68f584faf
+
 ## Run
 
 ```
