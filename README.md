@@ -10,9 +10,9 @@ that a viewer can judge them. The models only ever get the audio.
 **By default the verdicts come from `gpt-6-luna`, a paid OpenAI model.** The transcript and sound labels are sent to
 OpenAI, not the audio or video. `--llm ollama` keeps everything on this computer.
 
-[![The dashboard on a robbery video: the alarm comes on](docs/robbery_demo.gif)](docs/robbery_demo.mp4)
+[![The dashboard on a robbery video: the alarm comes on](docs/robbery_demo.gif)](https://cdn.jsdelivr.net/gh/potamitis123/From-Sound-to-Risk@main/docs/robbery_demo.mp4)
 
-*An armed robbery, judged from its sound alone. Click the picture for the [whole video with sound](docs/robbery_demo.mp4) (40 s).
+*An armed robbery, judged from its sound alone. Click the picture for the [whole video with sound](https://cdn.jsdelivr.net/gh/potamitis123/From-Sound-to-Risk@main/docs/robbery_demo.mp4) (40 s).
 It replays a finished run; the settings are hidden. Footage: "Armed Robbery with Audio" from the
 [paper's dataset](https://zenodo.org/records/17410203), Ilyas Potamitis, CC BY 4.0, shown in the dashboard.*
 
